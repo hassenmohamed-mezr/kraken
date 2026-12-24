@@ -1,0 +1,14 @@
+from enum import StrEnum
+
+
+class ErrorCode(StrEnum):
+    """SDS section 6.5."""
+
+    SESSION_EXPIRED = "SESSION_EXPIRED"
+    NOT_PERMITTED = "NOT_PERMITTED"
+    NEEDS_CHOICE = "NEEDS_CHOICE"
+    NOT_FOUND = "NOT_FOUND"
+    STALE = "STALE"
+    BUSY = "BUSY"
+    ERP_REFUSED = "ERP_REFUSED"
+    ERP_UNAVAILABLE = "ERP_UNAVAILABLE"

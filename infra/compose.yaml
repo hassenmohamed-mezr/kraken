@@ -1,0 +1,69 @@
+# Start from the project folder:  docker compose --env-file .env -f infra/compose.yaml up --build
+name: kraken
+
+services:
+  head:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+    command: uvicorn kraken_head.main:app --host 0.0.0.0 --port 8000
+    ports: ["127.0.0.1:8000:8000"]
+    networks: [front, core]
+
+  tools:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+    command: uvicorn kraken_tools.main:app --host 0.0.0.0 --port 8100
+    networks: [core, erp]
+
+  kraken-db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: kraken
+      POSTGRES_PASSWORD: ${KRAKEN_DB_PASSWORD:?Copy .env.example to .env first}
+      POSTGRES_DB: kraken
+    volumes: [kraken-db:/var/lib/postgresql/data]
+    networks: [core]
+
+  odoo:
+    image: odoo:19.0
+    depends_on:
+      odoo-db:
+        condition: service_healthy
+    environment:
+      HOST: odoo-db
+      USER: odoo
+      PASSWORD: ${ODOO_DB_PASSWORD:?Copy .env.example to .env first}
+    ports: ["127.0.0.1:8069:8069"]
+    volumes:
+      - odoo-data:/var/lib/odoo
+      - ../odoo/addons:/mnt/extra-addons:ro
+    networks: [odoo-ui, erp, odoo-private]
+
+  odoo-db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: ${ODOO_DB_PASSWORD:?Copy .env.example to .env first}
+      POSTGRES_DB: postgres
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo -d postgres"]
+      interval: 5s
+      retries: 10
+    volumes: [odoo-db:/var/lib/postgresql/data]
+    networks: [odoo-private]
+
+networks:
+  front:
+  odoo-ui:
+  core:
+  erp:
+    internal: true
+  odoo-private:
+    internal: true
+
+volumes:
+  kraken-db:
+  odoo-data:
+  odoo-db:

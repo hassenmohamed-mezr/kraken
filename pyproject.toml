@@ -1,0 +1,36 @@
+[project]
+name = "kraken"
+version = "0.1.0"
+description = "A conversational layer on top of ERP systems"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "httpx>=0.27",
+    "mcp>=2,<3",
+    "pydantic>=2.8",
+    "uvicorn>=0.30",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["apps/head", "apps/tools", "packages/contracts", "packages/adapters"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["kraken_adapters", "kraken_contracts", "kraken_head", "kraken_tools"]
+
+[tool.ruff.lint.per-file-ignores]
+"odoo/addons/**/__init__.py" = ["F401"]
+"odoo/addons/**/__manifest__.py" = ["B018"]
