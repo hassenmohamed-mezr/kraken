@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-mask="deep">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كراكان</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='14' r='12' fill='%232ec4b6'/%3E%3Ccircle cx='12' cy='17' r='2'/%3E%3Ccircle cx='20' cy='17' r='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="app">
+
+  <section class="chat" aria-label="المحادثة">
+    <header class="bar">
+      <h1>كراكان</h1>
+      <label class="role">بتجرب بحساب
+        <select id="role">
+          <option value="owner">صاحب الشركة</option>
+          <option value="sales_user">موظف مبيعات</option>
+          <option value="purchase_user">موظف مشتريات</option>
+          <option value="stock_user">أمين مخزن</option>
+        </select>
+      </label>
+      <button id="mask" class="quiet" type="button">غيّر القناع</button>
+    </header>
+
+    <div id="log" class="log" role="log" aria-live="polite" tabindex="0"></div>
+
+    <div id="ideas" class="ideas">
+      <button type="button">فاضل كام كرسي في المخزن؟</button>
+      <button type="button">بعنا كام الأسبوع اللي فات؟</button>
+      <button type="button">اعمل طلب لمحمد بـ 3 كراسي</button>
+    </div>
+
+    <form id="form" class="composer">
+      <label class="hidden" for="text">رسالتك لكراكان</label>
+      <input id="text" autocomplete="off" maxlength="2000" placeholder="اكتب اللي عايزه يتعمل">
+      <button type="submit">ابعت</button>
+    </form>
+    <p class="demo">بيانات تجريبية: الردود دي مكتوبة في الكود، لسه مش جاية من Odoo.</p>
+  </section>
+
+  <section class="map" aria-label="قطع النظام">
+    <div class="sea">
+      <svg viewBox="0 0 600 640" aria-hidden="true">
+        <g class="arms" fill="none" stroke-linecap="round">
+          <path data-arm="web"     d="M270 262 C 200 190, 190 110, 112 96"/>
+          <path data-arm="agent"   d="M330 262 C 400 190, 410 110, 488 96"/>
+          <path data-arm="head"    d="M240 310 C 200 372, 158 282, 92 334"/>
+          <path data-arm="tools"   d="M360 310 C 400 372, 442 282, 508 334"/>
+          <path data-arm="adapter" d="M276 352 C 250 440, 130 430, 150 548"/>
+          <path data-arm="odoo"    d="M324 352 C 350 440, 470 430, 450 548"/>
+        </g>
+        <g class="body">
+          <path d="M300 172 C 372 172, 400 232, 384 292 C 374 334, 344 368, 300 368 C 256 368, 226 334, 216 292 C 200 232, 228 172, 300 172 Z"/>
+          <g class="eyes">
+            <ellipse cx="272" cy="290" rx="17" ry="20"/>
+            <ellipse cx="328" cy="290" rx="17" ry="20"/>
+          </g>
+          <g class="pupils">
+            <ellipse cx="272" cy="293" rx="7" ry="11"/>
+            <ellipse cx="328" cy="293" rx="7" ry="11"/>
+          </g>
+        </g>
+      </svg>
+      <ul id="pieces" class="pieces"></ul>
+    </div>
+    <p id="score" class="score" role="status"></p>
+    <p id="next" class="next"></p>
+  </section>
+
+</main>
+<script src="app.js"></script>
+</body>
+</html>
